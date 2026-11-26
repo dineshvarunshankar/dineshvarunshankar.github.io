@@ -1,9 +1,9 @@
-title: Dinesh Varun Shankar
+title: Dinesh Varun Shankar Kandiyappan
 first_name: Dinesh
 middle_name: Varun
 last_name: Shankar
 email: dkandiya@andrew.cmu.edu
-description: M.S. Research Student in Mechanical Engineering at Carnegie Mellon University.
+description: Field robotics, multimodal perception, and robot learning at Carnegie Mellon University.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>.
 keywords: academic-website portfolio research
@@ -55,3 +55,6 @@ defaults:
     values:
       layout: page
       permalink: /blog/:year/:title/
+
+include:
+  - _pages

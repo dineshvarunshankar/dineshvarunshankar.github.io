@@ -1,51 +1,22 @@
-# Empty sections are omitted. Replace the clearly marked sample entries with your work.
-sections:
-  - id: publications
-    title: Publications
-    entries:
-      - title: Publication title (placeholder)
-        authors: 'Author One, **Dinesh Varun Shankar**, Author Three'
-        meta: Venue · Year
-        description: Contribution summary. Replace this placeholder with the actual paper.
-        links: []
-  - id: research
-    title: Research Projects
-    description: Efficient UAV exploration in SWaP-constrained disaster-response environments and vision-language reasoning for triage assessment.
-    entries:
-      - title: Research project title (placeholder)
-        description: Problem, individual contribution, and observed result.
-        links: []
-  - id: projects
-    title: Selected Projects
-    entries:
-      - title: Course project title (placeholder)
-        description: Brief description of the work and what the demo shows.
-        links: []
-  - id: experience
-    title: Experience
-    entries:
-      - title: Design Engineer · Caterpillar
-        description: Contributed to improving the quality of large-scale mining vehicles.
-  - id: teaching
-    title: Teaching
-    entries:
-      - title: Course title (placeholder)
-        meta: Teaching role · Institution · Term
-        description: Teaching responsibilities to be added.
-  - id: service
-    title: Academic Service
-    entries:
-      - title: Reviewer · Conference or exact workshop name (placeholder)
-        meta: Year
-  - id: talks
-    title: Talks & Presentations
-    entries: []
-  - id: resources
-    title: Tools & Resources
-    entries: []
-  - id: writing
-    title: Writing
-    entries: []
-  - id: awards
-    title: Awards & Honors
-    entries: []
+navigation:
+  - label: Research
+    path: /projects/
+  - label: Publications
+    path: /publications/
+  - label: Code
+    path: /repositories/
+  - label: Background
+    path: /cv/
+selected:
+  - area: Embedded perception
+    title: Measuring depth from a small drone
+    summary: A spline recovered metric depth indoors using visual-inertial landmarks. Outdoor experiments exposed a limit of the time-of-flight sensor.
+    path: /projects/#depth
+  - area: Robot learning
+    title: Learning to navigate indoors
+    summary: I trained a recurrent obstacle-avoidance policy in simulation and flight-tested it on a 300 g Starling 2 with onboard sensing.
+    path: /projects/#exploration
+  - area: 3D manipulation
+    title: Predicting grasps from point clouds
+    summary: On 30 unseen objects, a point transformer reduced grasp-pose loss by 22% and inference latency by 41% against our PointNet++ baseline.
+    path: /projects/#grasping
