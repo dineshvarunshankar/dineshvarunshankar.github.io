@@ -1,53 +1,95 @@
----
-layout: site
----
-<div class="hero">
-  <div class="wrap intro">
-    <div class="intro-copy">
-      <p class="eyebrow">AirLab <span>/</span> Carnegie Mellon University</p>
-      <h1>Dinesh Varun<br>Shankar <span>Kandiyappan</span></h1>
-      <div class="lead">{{ content }}</div>
-      <div class="actions"><a class="button primary" href="#research">Explore my research</a><a class="button quiet" href="mailto:{{ site.email }}">Get in touch</a></div>
-    </div>
-    <figure class="portrait">
-      <div class="portrait-ring"><img src="{{ '/assets/img/portrait.jpg' | relative_url }}" width="860" height="599" alt="Dinesh Varun Shankar Kandiyappan in Team Chiron field gear"></div>
-      <figcaption>M.S. Research · Mechanical Engineering</figcaption>
-    </figure>
-  </div>
-</div>
-<section class="wrap selected" id="research" aria-labelledby="research-title">
-  <div class="section-top"><h2 id="research-title">Selected research</h2><a href="{{ '/projects/' | relative_url }}">All projects</a></div>
-  <div class="features">
-    <article class="feature triage">
-      <div class="feature-copy">
-        <p class="eyebrow">Field robotics <span>/</span> Team Chiron</p>
-        <h3>A shared world model for robot-assisted triage</h3>
-        <p>A drone sees someone from above. A ground robot returns minutes later. I built the database that connects both observations to one casualty, preserving where, when, and how each robot saw them.</p>
-        <a class="feature-link" href="{{ '/projects/#triage' | relative_url }}">Explore the triage system</a>
-      </div>
-      <div class="sequence" aria-label="The world model links aerial and ground observations to a single casualty history">
-        <div class="sources"><span>Aerial observation</span><span>Ground observation</span></div>
-        <div class="junction" aria-hidden="true"></div><div class="history">Shared casualty history</div>
-      </div>
-    </article>
-    <article class="feature soccer">
-      <figure class="paper-image"><img src="{{ '/assets/img/drone-soccer.jpg' | relative_url }}" width="1000" height="523" alt="Successive drone and ball positions during a downwash manipulation trial">
-      <figcaption>Fig. 1, <a href="https://arxiv.org/html/2609.38588v1#S1.F1">Joglekar et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
-      <div class="feature-copy"><p class="eyebrow">Aerial manipulation <span>/</span> IROS workshop 2026</p>
-      <h3>Drone Soccer</h3><p>Can a drone pass a ball using only the air from its rotors? We transferred a policy from simulation to a real quadrotor and sustained a ten-pass rally with a human.</p>
-      <a class="feature-link" href="{{ '/publications/' | relative_url }}">Read the award-winning paper</a></div>
-    </article>
-  </div>
-</section>
-<section class="wrap investigations" aria-labelledby="systems-heading">
-  <div class="section-top"><h2 id="systems-heading">Perception &amp; control</h2></div>
-  <div class="work-grid">
-    {% for project in site.data.portfolio.selected %}
-    <article><p class="eyebrow">{{ project.area }}</p><h3><a href="{{ project.path | relative_url }}">{{ project.title }}</a></h3><p>{{ project.summary }}</p></article>
-    {% endfor %}
-  </div>
-</section>
-<section class="background"><div class="wrap background-inner">
-  <h2>Before AirLab</h2><div><p>I spent four years designing and validating physical systems in India. At General Motors, I worked on transmission actuators and hydraulic valve bodies. At Caterpillar, I led six engineers through production release of electrification and thermal-management hardware.</p>
-  <a class="feature-link" href="{{ '/cv/' | relative_url }}">Education, experience &amp; teaching</a></div>
-</div></section>
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ site.title | escape }}</title>
+    <meta name="author" content="{{ site.title | escape }}">
+    <meta name="description" content="{{ site.description | strip_html | strip | escape }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta property="og:title" content="{{ site.title | escape }}">
+    <meta property="og:description" content="{{ site.description | strip_html | strip | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ '/' | absolute_url }}">
+    {% if page.profile.image %}
+    <meta property="og:image" content="{{ page.profile.image | prepend: '/assets/img/' | absolute_url }}">
+    {% endif %}
+    <link rel="canonical" href="{{ '/' | absolute_url }}">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="{{ '/assets/css/barron.css' | relative_url }}">
+  </head>
+  <body>
+    <!-- Adapted from https://github.com/jonbarron/jonbarron.github.io -->
+    <main class="page">
+      <header class="bio">
+        <div class="bio-text">
+          <h1 class="name">{{ site.title | escape }}</h1>
+          {{ content }}
+          <p class="bio-links">
+            {% if site.email %}<a href="mailto:{{ site.email | escape }}">Email</a> &nbsp;/&nbsp;{% endif %}
+            <a href="{{ '/cv/' | relative_url }}">CV</a>
+            {% if site.socials.scholar_userid != blank %} &nbsp;/&nbsp; <a href="https://scholar.google.com/citations?user={{ site.socials.scholar_userid | escape }}">Scholar</a>{% endif %}
+            {% if site.socials.linkedin_username %} &nbsp;/&nbsp; <a href="https://www.linkedin.com/in/{{ site.socials.linkedin_username | escape }}/">LinkedIn</a>{% endif %}
+            {% if site.socials.github_username %} &nbsp;/&nbsp; <a href="https://github.com/{{ site.socials.github_username | escape }}">GitHub</a>{% endif %}
+          </p>
+        </div>
+        {% if page.profile.image %}
+        <div class="bio-photo">
+          <a href="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}"><img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ site.title | escape }}"></a>
+        </div>
+        {% endif %}
+      </header>
+
+      {% if site.news.size > 0 %}
+      <section class="section-header" id="news">
+        <h2>News</h2>
+        {% assign news = site.news | sort: 'date' | reverse %}
+        {% for item in news limit: 5 %}
+        <p><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time> &mdash; {{ item.content | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% for section in site.data.portfolio.sections %}
+      {% if section.entries.size > 0 %}
+      <section id="{{ section.id | escape }}" aria-labelledby="{{ section.id | escape }}-heading">
+        <div class="section-header">
+          <h2 id="{{ section.id | escape }}-heading">{{ section.title | escape }}</h2>
+          {% if section.description %}<p>{{ section.description | escape }}</p>{% endif %}
+        </div>
+        <div class="papers">
+          {% for entry in section.entries %}
+          <article class="{% if entry.media %}paper{% else %}section-header{% endif %}">
+            {% if entry.media %}
+            <div class="paper-media">
+              <img src="{{ entry.media | relative_url }}" alt="{{ entry.media_alt | default: entry.title | escape }}" loading="lazy">
+            </div>
+            {% endif %}
+            <div{% if entry.media %} class="paper-info"{% endif %}>
+              <span class="papertitle">{{ entry.title | escape }}</span>
+              {% if entry.authors %}<div class="paper-authors">{{ entry.authors | markdownify | remove: '<p>' | remove: '</p>' }}</div>{% endif %}
+              {% if entry.meta %}<div class="paper-venue">{{ entry.meta | escape }}</div>{% endif %}
+              {% if entry.links.size > 0 %}
+              <div class="paper-links">
+                {% for link in entry.links %}
+                {% assign first_character = link.url | slice: 0 %}
+                {% if first_character == '/' %}{% assign resource_url = link.url | relative_url %}{% else %}{% assign resource_url = link.url %}{% endif %}
+                <a href="{{ resource_url | escape }}">{{ link.label | escape }}</a>{% unless forloop.last %} / {% endunless %}
+                {% endfor %}
+              </div>
+              {% endif %}
+              {% if entry.description %}<div class="paper-desc">{{ entry.description | markdownify }}</div>{% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      {% endfor %}
+
+      <footer class="site-footer">
+        <p>Website template by <a href="https://jonbarron.info/">Jon Barron</a>. <a href="https://github.com/jonbarron/jonbarron.github.io">Source code</a>.</p>
+      </footer>
+    </main>
+  </body>
+</html>
